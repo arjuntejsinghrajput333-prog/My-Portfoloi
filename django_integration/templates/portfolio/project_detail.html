@@ -1,0 +1,322 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}" />
+    <meta name="author" content="Arjun Rajput" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ canonical_url }}" />
+    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arjun Rajput Portfolio" />
+    <meta property="og:title" content="{{ seo_title }}" />
+    <meta property="og:description" content="{{ seo_description }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:image" content="{{ og_image_url }}" />
+    <meta property="og:image:alt" content="{{ project.title }} — Project by Arjun Rajput" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ seo_title }}" />
+    <meta name="twitter:description" content="{{ seo_description }}" />
+    <meta name="twitter:image" content="{{ og_image_url }}" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">{{ project_json_ld_str|safe }}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: #1F2937;
+        background-color: #FFFFFF;
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      .header {
+        border-bottom: 1px solid #E2E8F0;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .header-inner {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 18px;
+        color: #1F2937;
+      }
+      .brand span { color: #F97316; }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .nav-links a:hover { color: #EA580C; }
+      .main { padding: 44px 0 64px; }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #EA580C;
+      }
+      h1 {
+        margin: 8px 0 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: #1F2937;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-top: 24px;
+      }
+      @media (min-width: 900px) {
+        .grid { grid-template-columns: 7fr 5fr; align-items: start; }
+      }
+      .lead {
+        font-size: 17px;
+        color: #64748B;
+        margin-top: 16px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .btn-primary {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: #F97316;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-primary:hover { background: #EA580C; }
+      .btn-secondary {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: #FFF7ED;
+        border: 1px solid rgba(249, 115, 22, 0.35);
+        color: #1F2937;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .section {
+        margin-top: 36px;
+        padding-top: 28px;
+        border-top: 1px solid #E2E8F0;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 20px;
+        color: #1F2937;
+      }
+      .features {
+        margin: 0;
+        padding-left: 20px;
+        color: #1F2937;
+      }
+      .features li + li { margin-top: 8px; }
+      .tech-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tech-item {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: #FFF7ED;
+        border: 1px solid rgba(249, 115, 22, 0.22);
+        font-size: 13px;
+        font-weight: 600;
+        color: #1F2937;
+      }
+      .media-card {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #E2E8F0;
+        background: #FFF7ED;
+      }
+      .media-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+      .related-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 16px;
+      }
+      @media (min-width: 720px) {
+        .related-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .related-card {
+        display: block;
+        border-radius: 16px;
+        border: 1px solid #E2E8F0;
+        padding: 20px;
+        background: #FFFFFF;
+      }
+      .related-card:hover { border-color: #F97316; }
+      .related-card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        color: #1F2937;
+      }
+      .related-card p {
+        margin: 0;
+        font-size: 13px;
+        color: #64748B;
+      }
+      .footer {
+        border-top: 1px solid #E2E8F0;
+        background: #FFF7ED;
+        padding: 24px 0;
+        font-size: 13px;
+        color: #64748B;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="{{ home_url }}" class="brand">Arjun <span>Rajput</span></a>
+        <nav aria-label="Breadcrumb" class="nav-links">
+          <a href="/">Home</a>
+          <a href="/#projects">All Projects</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        <span class="eyebrow">
+          {% if project.project_type == 'client' %}
+            {% if project.client_name %}Client Project · {{ project.client_name }}{% else %}Client Project{% endif %}
+          {% else %}
+            Project Showcase
+          {% endif %}
+        </span>
+        <h1>{{ project.title }}</h1>
+
+        <div class="grid">
+          <div>
+            <p class="lead">{{ project.description }}</p>
+
+            {% if project.live_url or project.github_url or project.instagram_url or project.youtube_url %}
+            <div class="actions">
+              {% if project.live_url %}
+              <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Live Link
+              </a>
+              {% endif %}
+              {% if project.github_url %}
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                GitHub Repository
+              </a>
+              {% endif %}
+              {% if project.instagram_url %}
+              <a href="{{ project.instagram_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Instagram
+              </a>
+              {% endif %}
+              {% if project.youtube_url %}
+              <a href="{{ project.youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                YouTube
+              </a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if features %}
+            <section class="section">
+              <h2>Project Features</h2>
+              <ul class="features">
+                {% for feature in features %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+
+            {% if technologies %}
+            <section class="section">
+              <h2>Technologies Used</h2>
+              <div class="tech-list">
+                {% for tech in technologies %}
+                <span class="tech-item">{{ tech }}</span>
+                {% endfor %}
+              </div>
+            </section>
+            {% endif %}
+          </div>
+
+          {% if project_image_url %}
+          <aside class="media-card">
+            <img
+              src="{{ project_image_url }}"
+              alt="{{ project.title }} — project screenshot by Arjun Rajput"
+              loading="lazy"
+              decoding="async"
+            />
+          </aside>
+          {% endif %}
+        </div>
+
+        {% if related_projects %}
+        <section class="section">
+          <h2>Related Projects</h2>
+          <div class="related-grid">
+            {% for rel in related_projects %}
+            <a href="{{ rel.get_absolute_url }}" class="related-card">
+              <h3>{{ rel.title }}</h3>
+              <p>{{ rel.description|truncatewords:22 }}</p>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <a href="/">Back to Arjun Rajput Portfolio</a> &middot;
+        <a href="/#projects">Projects</a> &middot;
+        <a href="/#contact">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

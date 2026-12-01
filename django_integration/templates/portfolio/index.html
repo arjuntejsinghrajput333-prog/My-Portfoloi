@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}" />
+    <meta name="keywords" content="{{ seo_keywords }}" />
+    <meta name="author" content="Arjun Rajput" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ canonical_url }}" />
+    <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/favicon.svg' %}" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arjun Rajput Portfolio" />
+    <meta property="og:title" content="{{ seo_title }}" />
+    <meta property="og:description" content="{{ seo_description }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:image" content="{{ og_image_url }}" />
+    <meta property="og:image:alt" content="Arjun Rajput — Data Science Student and Python Developer" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ seo_title }}" />
+    <meta name="twitter:description" content="{{ seo_description }}" />
+    <meta name="twitter:image" content="{{ og_image_url }}" />
+
+    <!-- Person & WebSite JSON-LD Structured Data -->
+    <script id="arjun-jsonld" type="application/ld+json">{{ homepage_json_ld_str|safe }}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Point these two tags to the built Vite CSS/JS files copied into your Django static/ folder -->
+    <link rel="stylesheet" href="{% static 'portfolio/assets/index.css' %}" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Server-rendered semantic summary & crawlable project links for Googlebot prior to JS hydration -->
+      <main>
+        <h1>Arjun Rajput — Data Science Student &amp; Python Developer</h1>
+        <p>{{ seo_description }}</p>
+
+        {% if ssr_education %}
+        <section>
+          <h2>Education</h2>
+          {% for edu in ssr_education %}
+          <article>
+            <h3>{{ edu.degree }} — {{ edu.institution }}</h3>
+            {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if ssr_skills %}
+        <section>
+          <h2>Technical Skills</h2>
+          <ul>
+            {% for skill in ssr_skills %}
+            <li>{{ skill.name }} ({{ skill.category }})</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        {% if ssr_services %}
+        <section>
+          <h2>Services</h2>
+          {% for service in ssr_services %}
+          <article>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </article>
+          {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if ssr_projects %}
+        <section>
+          <h2>Projects</h2>
+          {% for project in ssr_projects %}
+          <article>
+            <h3><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+            <p>{{ project.description }}</p>
+          </article>
+          {% endfor %}
+        </section>
+        {% endif %}
+      </main>
+    </div>
+    <script>
+      window.__DJANGO_INITIAL_DATA__ = {{ initial_portfolio_json|safe }};
+    </script>
+    <script type="module" src="{% static 'portfolio/assets/index.js' %}"></script>
+  </body>
+</html>
